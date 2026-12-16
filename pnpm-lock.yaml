@@ -194,6 +194,9 @@ importers:
       cf:
         specifier: ^1.1.0
         version: 1.1.0(@types/node@26.6.12)
+      sansolea:
+        specifier: ^0.1.0
+        version: 0.1.0(@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261208.1)(yaml@2.9.1))
     devDependencies:
       node:
         specifier: runtime:^24.11.0
@@ -1611,6 +1614,15 @@ packages:
     resolution: {integrity: sha512-Ta8smLdthVphb6Zmlyv4YisqDiIYDEbBq1YredOKKeZ2BiA20iQNdXH2Ox6k8y0g+sqH3JOu46rvnaU2MmO8nQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
+
+  sansolea@0.1.0:
+    resolution: {integrity: sha512-R2TsUcDWkRup1PsZhCFLPn7BKEpzH6fEBBL9KgcDC3+16UWj9uo2hyGXwLejgagNyO8uLw3dyupZCjb5QZ3XZw==}
+    engines: {node: '>=24.11.0'}
+    peerDependencies:
+      '@astrojs/cloudflare': ^15.0.0
+    peerDependenciesMeta:
+      '@astrojs/cloudflare':
+        optional: true
 
   satteri@0.11.7:
     resolution: {integrity: sha512-xDOSxkc1ew3z3IovIjmsqJaVHRXTGYJkPvx0LL/U6o90km8kSU+pmrZVvnWd5creJeE0UnvMEienlkPuYQdJaA==}
@@ -3119,6 +3131,10 @@ snapshots:
       '@rolldown/binding-wasm32-wasi': 1.4.0
       '@rolldown/binding-win32-arm64-msvc': 1.4.0
       '@rolldown/binding-win32-x64-msvc': 1.4.0
+
+  sansolea@0.1.0(@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261208.1)(yaml@2.9.1)):
+    optionalDependencies:
+      '@astrojs/cloudflare': 15.0.0(@types/node@26.6.12)(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261208.1)(yaml@2.9.1)
 
   satteri@0.11.7:
     dependencies:

@@ -1,0 +1,7 @@
+---
+title: Hola desde Soleá
+date: 2026-12-16
+description: Primera entrada de prueba del blog de la demo.
+---
+
+Esta entrada vive en el repositorio y se edita desde `/admin/`.

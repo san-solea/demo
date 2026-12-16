@@ -28,3 +28,6 @@ worker-configuration.d.ts
 
 # Cloudflare (salida del build, estado local y tipos generados)
 .cloudflare/
+
+# secretos locales de desarrollo
+.dev.vars
