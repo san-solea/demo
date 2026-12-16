@@ -35,3 +35,20 @@ jobs:
       - run: pnpm build
       - run: pnpm db:migrate
       - run: pnpm exec cf deploy --prebuilt --message "${{ github.sha }}"
+
+  # Lighthouse ≥ 95 en las cuatro categorías sobre lo recién desplegado.
+  lighthouse:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: CHROME_PATH="$(command -v google-chrome)" node tests/lighthouse.mjs https://sansolea-demo.seacomoseo.workers.dev

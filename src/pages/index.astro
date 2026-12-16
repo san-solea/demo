@@ -1,16 +1,15 @@
 ---
----
+import Base from '../layouts/Base.astro'
+import { schema } from 'sansolea/astro'
 
-<html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Demo de Soleá</title>
-	</head>
-	<body>
-		<h1>Demo</h1><p>Página estática prerenderizada.</p>
-	</body>
-</html>
+const origin = Astro.site!.origin
+---
+<Base
+  title="Demo de Soleá"
+  description="Sitio de demostración de Soleá: Astro sobre Cloudflare Workers con formularios, correo, CMS y SEO listos para agentes."
+  jsonLd={[schema.webSite({ name: 'Demo de Soleá', url: origin, lang: 'es' }), schema.organization({ name: 'Sea Como SEO', url: origin })]}
+>
+  <h1>Demo de Soleá</h1>
+  <p>Página estática prerenderizada con formularios, correo, CMS y SEO.</p>
+  <p><a href="/blog/">Lee el blog</a> o <a href="/contacto/">escríbenos</a>.</p>
+</Base>

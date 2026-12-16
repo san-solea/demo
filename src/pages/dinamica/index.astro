@@ -1,7 +1,12 @@
 ---
 import { env } from 'cloudflare:workers'
+import Base from '../../layouts/Base.astro'
+
 export const prerender = false
 const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM hits').first<{ n: number }>()
 ---
-<html lang="es"><head><meta charset="utf-8" /><title>Dinámica</title></head>
-<body><h1>Página dinámica</h1><p>Hora del Worker: {new Date().toISOString()}</p><p>Hits en D1: {row?.n}</p></body></html>
+<Base title="Página dinámica" description="Página renderizada en el Worker en cada visita, con datos leídos de la base D1 en tiempo real.">
+  <h1>Página dinámica</h1>
+  <p>Hora del Worker: {new Date().toISOString()}</p>
+  <p>Hits en D1: {row?.n}</p>
+</Base>

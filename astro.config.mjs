@@ -4,7 +4,9 @@ import cloudflare from '@astrojs/cloudflare'
 import sansolea from 'sansolea'
 
 export default defineConfig({
-  integrations: [sansolea()],
+  // Canonical, sitemap y Open Graph parten de aquí.
+  site: 'https://sansolea-demo.seacomoseo.workers.dev',
+  integrations: [sansolea({ seo: { sitemapExtra: ['/dinamica'], ignoreLinks: ['/dinamica'], llms: { sections: { blog: 'Blog' } } } })],
   // Sin sesiones de Astro: evitan una KV y sus escrituras (KV Free: 1.000/día).
   session: false,
   // Imágenes optimizadas en build (sharp); sin Cloudflare Images en producción.

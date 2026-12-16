@@ -1,0 +1,39 @@
+---
+import Seo from 'sansolea/astro/Seo.astro'
+import type { JsonLd } from 'sansolea/astro'
+
+interface Props {
+  title: string
+  description: string
+  type?: 'website' | 'article'
+  published?: string
+  jsonLd?: JsonLd | JsonLd[]
+}
+
+const { title, description, type, published, jsonLd } = Astro.props
+const path = Astro.url.pathname
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <Seo title={title} description={description} siteName="Demo de Soleá" type={type} published={published} locale="es_ES" image="/og.png" imageAlt="Demo de Soleá" jsonLd={jsonLd} />
+    <style>
+      body { font: 1rem/1.6 system-ui, sans-serif; margin: 0 auto; max-width: 42rem; padding: 1rem; color: #1a1a1a; }
+      nav a { margin-right: 1rem; }
+      a { color: #0b5cad; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Principal">
+        <a href="/" aria-current={path === '/' ? 'page' : undefined}>Inicio</a>
+        <a href="/blog/" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Blog</a>
+        <a href="/contacto/" aria-current={path === '/contacto/' ? 'page' : undefined}>Contacto</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>

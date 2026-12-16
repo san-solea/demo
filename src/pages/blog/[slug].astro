@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content'
+import { schema } from 'sansolea/astro'
+import Base from '../../layouts/Base.astro'
 
 export async function getStaticPaths () {
   const posts = await getCollection('blog')
@@ -8,15 +10,19 @@ export async function getStaticPaths () {
 
 const { post } = Astro.props
 const { Content } = await render(post)
+const url = new URL(Astro.url.pathname, Astro.site).href
+const published = post.data.date.toISOString()
 ---
-<html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>{post.data.title}</title>
-	</head>
-	<body>
-		<h1>{post.data.title}</h1>
-		<Content />
-	</body>
-</html>
+<Base
+  title={post.data.title}
+  description={post.data.description ?? post.data.title}
+  type="article"
+  published={published}
+  jsonLd={[
+    schema.article({ headline: post.data.title, url, datePublished: published, publisher: 'Sea Como SEO', lang: 'es', description: post.data.description }),
+    schema.breadcrumbs([{ name: 'Inicio', url: new URL('/', Astro.site).href }, { name: 'Blog', url: new URL('/blog/', Astro.site).href }, { name: post.data.title, url }])
+  ]}
+>
+  <h1>{post.data.title}</h1>
+  <Content />
+</Base>

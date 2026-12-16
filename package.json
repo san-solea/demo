@@ -18,7 +18,7 @@
     "@astrojs/cloudflare": "^15.0.0",
     "astro": "^7.5.1",
     "cf": "^1.1.0",
-    "sansolea": "^0.1.1"
+    "sansolea": "^0.2.0"
   },
   "devEngines": {
     "runtime": {
@@ -31,6 +31,7 @@
   "packageManager": "pnpm@12.25.1",
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "lighthouse": "^13.8.0",
     "typescript": "^6.0.3"
   }
 }

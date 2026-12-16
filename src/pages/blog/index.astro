@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+---
+<Base title="Blog" description="Entradas del blog de la demo de Soleá, escritas en Markdown y editables desde el CMS.">
+  <h1>Blog</h1>
+  <ul>
+    {posts.map(post => <li><a href={`/blog/${post.id}/`}>{post.data.title}</a></li>)}
+  </ul>
+</Base>
