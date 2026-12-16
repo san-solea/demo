@@ -30,7 +30,7 @@ await page.evaluate(() => {
 // Invalid: required fields and consent are reported, nothing is sent.
 await page.click('button[type="submit"]')
 await page.waitForSelector('[data-status] li')
-assert.equal(await page.getAttribute('#contacto', 'data-state'), 'error')
+assert.equal(await page.getAttribute('[data-form="contacto"]', 'data-state'), 'error')
 assert.ok((await page.locator('[data-status] li').count()) >= 4)
 assert.deepEqual(events, ['error'])
 
@@ -54,7 +54,7 @@ await page.setInputFiles('input[type="file"]', { name: 'punto.png', mimeType: 'i
 await page.waitForSelector('[data-files] li')
 
 await page.click('button[type="submit"]')
-await page.waitForFunction(() => document.querySelector('#contacto')?.dataset.state === 'ok', null, { timeout: 20000 })
+await page.waitForFunction(() => document.querySelector('[data-form="contacto"]')?.dataset.state === 'ok', null, { timeout: 20000 })
 assert.deepEqual(events, ['error', 'sent'])
 assert.equal(await page.locator('[data-files] li').count(), 0)
 
@@ -64,7 +64,7 @@ await page.fill('input[name="email"]', 'sin@example.com')
 await page.fill('textarea[name="mensaje"]', 'Solo texto')
 await page.check('input[data-consent]')
 await page.click('button[type="submit"]')
-await page.waitForFunction(() => document.querySelector('#contacto')?.dataset.state === 'ok' && document.querySelector('[data-status]').textContent.includes('Enviado'), null, { timeout: 20000 })
+await page.waitForFunction(() => document.querySelector('[data-form="contacto"]')?.dataset.state === 'ok' && document.querySelector('[data-status]').textContent.includes('Enviado'), null, { timeout: 20000 })
 assert.deepEqual(events, ['error', 'sent', 'sent'])
 assert.equal(await page.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith('sansolea.form.pending')).length), 0)
 

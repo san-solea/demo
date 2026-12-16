@@ -195,8 +195,8 @@ importers:
         specifier: ^1.1.0
         version: 1.1.0(@types/node@26.6.12)
       sansolea:
-        specifier: ^0.1.0
-        version: 0.1.0(@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261208.1)(yaml@2.9.1))
+        specifier: ^0.1.1
+        version: 0.1.1(@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261208.1)(yaml@2.9.1))
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12
@@ -1795,8 +1795,8 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
-  sansolea@0.1.0:
-    resolution: {integrity: sha512-R2TsUcDWkRup1PsZhCFLPn7BKEpzH6fEBBL9KgcDC3+16UWj9uo2hyGXwLejgagNyO8uLw3dyupZCjb5QZ3XZw==}
+  sansolea@0.1.1:
+    resolution: {integrity: sha512-GTF1EkS1f0ionHxRRHE2nYXkAJflM+FpagJg8YjyxRr8cUNch7Xm7YzQ6cA0TwNr78CVfArwvcYGx0wa5YxwNQ==}
     engines: {node: '>=24.11.0'}
     peerDependencies:
       '@astrojs/cloudflare': ^15.0.0
@@ -3653,7 +3653,7 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.4.0
       '@rolldown/binding-win32-x64-msvc': 1.4.0
 
-  sansolea@0.1.0(@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261208.1)(yaml@2.9.1)):
+  sansolea@0.1.1(@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261208.1)(yaml@2.9.1)):
     optionalDependencies:
       '@astrojs/cloudflare': 15.0.0(@types/node@26.6.12)(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261208.1)(yaml@2.9.1)
 

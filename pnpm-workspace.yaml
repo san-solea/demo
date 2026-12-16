@@ -1,4 +1,4 @@
 allowBuilds:
   workerd: true
 minimumReleaseAgeExclude:
-  - sansolea@0.1.0
+  - sansolea
