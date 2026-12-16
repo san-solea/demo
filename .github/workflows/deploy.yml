@@ -30,6 +30,8 @@ jobs:
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      # Tipos y plantillas antes de compilar: un error no llega a producción.
+      - run: pnpm check
       - run: pnpm build
       - run: pnpm db:migrate
       - run: pnpm exec cf deploy --prebuilt --message "${{ github.sha }}"

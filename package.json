@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check": "cf workers types && astro check",
     "preview": "astro preview",
     "astro": "astro",
     "generate-types": "cf workers types",
@@ -27,5 +28,9 @@
     }
   },
   "private": true,
-  "packageManager": "pnpm@12.25.1"
+  "packageManager": "pnpm@12.25.1",
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
 }
