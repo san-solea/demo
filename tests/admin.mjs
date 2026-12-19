@@ -1,5 +1,5 @@
 // E2E de los paneles admin contra `astro preview` (workerd): node tests/admin.mjs [URL]
-// Necesita los envíos de tests/form.mjs y un token de GitHub con push a sansolea/demo
+// Necesita los envíos de tests/form.mjs y un token de GitHub con push a san-solea/demo
 // (PANEL_TEST_GITHUB_TOKEN, o `gh auth token` en el VPS).
 import assert from 'node:assert/strict'
 import { execSync } from 'node:child_process'

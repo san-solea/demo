@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: sansolea/demo
+  repo: san-solea/demo
   branch: main
   base_url: https://sveltia-cms-auth.sansoul.workers.dev
   skip_ci: true

@@ -3,7 +3,7 @@ import { defineForm, defineSite } from 'sansolea'
 export default defineSite({
   site: 'sansolea-demo.seacomoseo.workers.dev',
   project: 'sansolea-demo',
-  repo: 'sansolea/demo',
+  repo: 'san-solea/demo',
   forms: [
     defineForm({
       id: 'contacto',
