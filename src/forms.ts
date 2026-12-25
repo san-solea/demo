@@ -4,6 +4,7 @@ export default defineSite({
   site: 'sansolea-demo.seacomoseo.workers.dev',
   project: 'sansolea-demo',
   repo: 'san-solea/demo',
+  publish: { notify: ['intiagente@gmail.com'], maintenance: ['intiagente@gmail.com'] },
   forms: [
     defineForm({
       id: 'contacto',

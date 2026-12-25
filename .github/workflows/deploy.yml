@@ -1,26 +1,39 @@
-# Despliega la demo en sansolea-demo.seacomoseo.workers.dev.
-name: Demo
+# Gestionado por sansolea: `solea update` lo reescribe. La lógica vive en el paquete.
+# Necesita el secreto CLOUDFLARE_API_TOKEN (lo crea `solea provision`); NETLIFY_AUTH_TOKEN
+# solo si provision.json tiene `netlify` (espejo).
+# Un solo trabajo y sin horarios: GitHub cobra por minuto empezado de cada trabajo.
+name: Deploy
 
 on:
+  # Un guardado del CMS sin publicar lleva [skip ci] y no llega aquí.
   push:
     branches: [main]
+    # Notas para agentes y personas: no salen en la web.
+    paths-ignore: ['dna/**', AGENTS.md, CLAUDE.md, README.md]
+  # Botón «Publicar cambios» del CMS.
+  repository_dispatch:
+    types: [sveltia-cms-publish]
   workflow_dispatch:
 
 concurrency:
-  group: demo
+  group: deploy
   cancel-in-progress: false
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: bf9e7c435731b26a87df2eb5b10acf6c
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Solo los nombres de lo cambiado desde la última publicación, para el aviso del CMS.
+          fetch-depth: 50
+          filter: blob:none
       - uses: pnpm/action-setup@v6
         with:
           package_json_file: package.json
@@ -30,25 +43,39 @@ jobs:
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-      # Tipos y plantillas antes de compilar: un error no llega a producción.
-      - run: pnpm check
-      - run: pnpm build
-      - run: pnpm db:migrate
-      - run: pnpm exec cf deploy --prebuilt --message "${{ github.sha }}"
+      # Tipos, compilación (con auditoría SEO), migraciones D1 y despliegue.
+      - run: pnpm exec solea deploy --message "${{ github.sha }}"
+      # Desde aquí la web ya está publicada: un fallo no puede marcar el trabajo como fallido, porque
+      # el CMS diría que la web no se ha publicado. De avisar se encarga el último paso.
+      # Espejo de Netlify (si provision.json tiene `netlify`): lo ya compilado, /api/* al Worker.
+      - id: mirror
+        continue-on-error: true
+        run: pnpm exec solea mirror
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
 
-  # Lighthouse ≥ 95 en las cuatro categorías sobre lo recién desplegado.
-  lighthouse:
-    needs: deploy
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-        with:
-          package_json_file: package.json
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-      - run: CHROME_PATH="$(command -v google-chrome)" node tests/lighthouse.mjs https://sansolea-demo.seacomoseo.workers.dev
+      # Copia del repositorio en GitLab, también si la publicación falla, si el repositorio tiene
+      # la variable GITLAB_REPO (grupo/proyecto) y el secreto GL_DEPLOY_KEY (clave con escritura en él).
+      - id: copy
+        if: ${{ !cancelled() && vars.GITLAB_REPO != '' }}
+        continue-on-error: true
+        env:
+          GL_DEPLOY_KEY: ${{ secrets.GL_DEPLOY_KEY }}
+          GITLAB_REPO: ${{ vars.GITLAB_REPO }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dir=$(mktemp -d)
+          printf '%s\n' "$GL_DEPLOY_KEY" > "$dir/key" && chmod 600 "$dir/key"
+          # Clave de host de gitlab.com fijada (SHA256:eUXGGm1YGsMAS7vkcx6JOJdOGHPem5gQp4taiCfCLB8).
+          echo 'gitlab.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAfuCHKVTjquxvt6CM6tdG4SLp1Btn/nOeHHE5UOzRdf' > "$dir/known_hosts"
+          git clone --quiet --mirror "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$dir/repo"
+          cd "$dir/repo"
+          GIT_SSH_COMMAND="ssh -i $dir/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$dir/known_hosts" \
+            git push --mirror "git@gitlab.com:${GITLAB_REPO}.git"
+
+      # Lo que `solea deploy` no puede contar por sí mismo: la instalación, el espejo y la copia.
+      - if: ${{ !cancelled() && (job.status == 'failure' || steps.mirror.outcome == 'failure' || steps.copy.outcome == 'failure') }}
+        continue-on-error: true
+        env:
+          STAGE: ${{ job.status == 'failure' && 'workflow' || steps.mirror.outcome == 'failure' && 'mirror' || 'copy' }}
+        run: pnpm exec solea report "$STAGE" || pnpm --package="sansolea@$(jq -r '.dependencies.sansolea' package.json)" dlx solea report "$STAGE"

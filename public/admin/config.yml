@@ -3,7 +3,19 @@ backend:
   repo: san-solea/demo
   branch: main
   base_url: https://sveltia-cms-auth.sansoul.workers.dev
+  # «Guardar» no publica; «Guardar y publicar» y «Publicar cambios» sacan todo lo guardado.
   skip_ci: true
+  # La marca [cms] distingue estos guardados: un error de SEO se avisa, pero no impide publicar.
+  commit_messages:
+    create: 'Create {{collection}} “{{slug}}” [cms]'
+    update: 'Update {{collection}} “{{slug}}” [cms]'
+    delete: 'Delete {{collection}} “{{slug}}” [cms]'
+    uploadMedia: 'Upload “{{path}}” [cms]'
+    updateMedia: 'Update “{{path}}” [cms]'
+    deleteMedia: 'Delete “{{path}}” [cms]'
+    saveTemplate: 'Save entry template “{{path}}” [cms]'
+    deleteTemplate: 'Delete entry template “{{path}}” [cms]'
+    resave: 'Re-save content with the current configuration [cms]'
 site_url: https://sansolea-demo.seacomoseo.workers.dev
 media_folder: public/uploads
 public_folder: /uploads
@@ -28,7 +40,7 @@ collections:
     create: true
     slug: '{{slug}}'
     fields:
-      - { name: title, label: Título, widget: string }
+      - { name: title, label: Título, widget: string, maxlength: 70, hint: 'Hasta 70 caracteres: sale en Google.' }
       - { name: date, label: Fecha, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
-      - { name: description, label: Descripción, widget: text, required: false }
-      - { name: body, label: Contenido, widget: markdown }
+      - { name: description, label: Descripción, widget: text, minlength: 70, maxlength: 160, hint: 'Entre 70 y 160 caracteres: sale en Google.' }
+      - { name: body, label: Contenido, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote] }
