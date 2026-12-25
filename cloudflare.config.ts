@@ -2,6 +2,7 @@ import { bindings, defineConfig, triggers } from 'cf/config'
 import * as entrypoint from './src/worker.ts' with { type: 'cf-worker' }
 
 export default defineConfig({
+  accountId: 'bf9e7c435731b26a87df2eb5b10acf6c',
   worker: {
     name: 'sansolea-demo',
     compatibilityDate: '2026-12-08',
