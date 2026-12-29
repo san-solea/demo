@@ -5,6 +5,7 @@ export default defineSite({
   project: 'sansolea-demo',
   repo: 'san-solea/demo',
   publish: { notify: ['intiagente@gmail.com'], maintenance: ['intiagente@gmail.com'] },
+  panel: { contact: 'info@seacomoseo.com' },
   forms: [
     defineForm({
       id: 'contacto',
@@ -18,7 +19,7 @@ export default defineSite({
         { name: 'adjunto', type: 'file', label: 'Adjunto', max: 2, accept: 'image/*,application/pdf' },
         { name: 'newsletter', type: 'checkbox', label: 'Quiero recibir novedades' },
         { name: 'motivo', type: 'select', label: 'Motivo', options: ['Presupuesto', 'Soporte'] },
-        { name: 'detalle', type: 'text', label: 'Detalle del presupuesto', showIf: '{motivo}' }
+        { name: 'detalle', type: 'text', label: 'Detalle del presupuesto', showIf: '{motivo} = Presupuesto' }
       ]
     })
   ]
