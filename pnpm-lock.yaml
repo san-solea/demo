@@ -195,8 +195,8 @@ importers:
         specifier: ^1.1.0
         version: 1.1.0(@types/node@26.6.12)
       sansolea:
-        specifier: file:vendor/sansolea-fechas-66620e5.tgz
-        version: file:vendor/sansolea-fechas-66620e5.tgz(@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261208.1)(yaml@2.9.1))
+        specifier: 0.18.0
+        version: 0.18.0(@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261208.1)(yaml@2.9.1))
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12
@@ -1948,9 +1948,8 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
-  sansolea@file:vendor/sansolea-fechas-66620e5.tgz:
-    resolution: {integrity: sha512-XGXlD2WnrwTd3Z/WU+kzKvjWq5WIhZL5rXTVHlVmDkiSGO3Q0oNu3P6+bsWl84Gpog49F2yJcVeZPwKXTFJ7dw==, tarball: file:vendor/sansolea-fechas-66620e5.tgz}
-    version: 0.16.0
+  sansolea@0.18.0:
+    resolution: {integrity: sha512-09RB8zxh43s+5VzjScb05bz4HEWyrmg5tyPxlt6aZLvm5cm+ox6hD+il4JabR1eDJAq3Np0M7UemR3yoOwpPog==}
     engines: {node: '>=24.11.0'}
     hasBin: true
     peerDependencies:
@@ -4010,7 +4009,7 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.4.0
       '@rolldown/binding-win32-x64-msvc': 1.4.0
 
-  sansolea@file:vendor/sansolea-fechas-66620e5.tgz(@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261208.1)(yaml@2.9.1)):
+  sansolea@0.18.0(@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261208.1)(yaml@2.9.1)):
     dependencies:
       yaml: 2.9.1
     optionalDependencies:
