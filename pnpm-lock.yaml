@@ -1949,7 +1949,7 @@ packages:
     hasBin: true
 
   sansolea@file:vendor/sansolea-fechas.tgz:
-    resolution: {integrity: sha512-g7hCRLlxOqzldK2VaKb64R464PHvh231zdVMxUPvrzdKnEzGSIUEVM3wwXdAubhcdUmO/121QhTh6jbspQcLvg==, tarball: file:vendor/sansolea-fechas.tgz}
+    resolution: {integrity: sha512-VyJtDCGRQgl4S4YYUzzIUqJiTnQT9553vs8I0ZXzTz2ohZNX8ItjiWEoGZzDKAkelE/1LOo4PfuLJ5w+vUHcug==, tarball: file:vendor/sansolea-fechas.tgz}
     version: 0.16.0
     engines: {node: '>=24.11.0'}
     hasBin: true
