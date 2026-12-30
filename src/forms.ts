@@ -11,6 +11,7 @@ export default defineSite({
   forms: [
     defineForm({
       id: 'contacto',
+      leadContact: true,
       lang: 'es',
       subject: 'Contacto desde la demo',
       to: ['intiagente@gmail.com'],
@@ -23,6 +24,13 @@ export default defineSite({
         { name: 'motivo', type: 'select', label: 'Motivo', options: ['Presupuesto', 'Soporte'] },
         { name: 'detalle', type: 'text', label: 'Detalle del presupuesto', showIf: '{motivo} = Presupuesto' }
       ]
+    }),
+    defineForm({
+      id: 'inscripcion-prueba',
+      lang: 'es',
+      subject: 'Inscripción de prueba',
+      to: ['intiagente@gmail.com'],
+      fields: [{ name: 'nombre', type: 'text', label: 'Nombre', required: true }]
     })
   ]
 })

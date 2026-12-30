@@ -7,6 +7,8 @@ export default defineConfig({
   // Canonical, sitemap y Open Graph parten de aquí.
   site: 'https://sansolea-demo.seacomoseo.workers.dev',
   integrations: [sansolea({
+    csp: true,
+    googleAdsDomains: ['google.es'],
     // La fecha de una entrada, si es futura, la publica; «Retirar el» la quita.
     schedule: { collections: { blog: { publish: 'date', retire: 'retire_on', page: '/blog/{id}/', redirectField: 'retire_to' } } },
     seo: { sitemapExtra: ['/dinamica'], ignoreLinks: ['/dinamica'], llms: { sections: { blog: 'Blog' } } }

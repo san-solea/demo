@@ -1,0 +1,46 @@
+---
+import Analytics from 'sansolea/astro/Analytics.astro'
+import Form from 'sansolea/astro/Form.astro'
+import ObfuscatedLink from 'sansolea/astro/ObfuscatedLink.astro'
+import Base from '../layouts/Base.astro'
+---
+<Base title="Prueba de analítica" description="Comprueba los eventos de contacto y el consentimiento en una vista previa de la demo.">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex">
+    <Analytics ga4="G-SOLEATEST" domain="127.0.0.1" leadContact consentMode="ads" />
+  </Fragment>
+  <h1>Prueba de analítica</h1>
+  <section id="canales">
+    <h2>Canales</h2>
+    <ul>
+      <li><a id="telefono" href="tel:+12025550114">Teléfono</a></li>
+      <li><ObfuscatedLink id="whatsapp" href="https://wa.me/12025550114?text=Prueba" fallback="message" data-lead-label="whatsapp-demo">WhatsApp</ObfuscatedLink></li>
+      <li><a id="telegram" href="https://t.me/solea_demo" target="_blank" rel="noopener">Telegram</a></li>
+      <li><a id="telegram-publicacion" href="https://t.me/solea_demo/124">Publicación de Telegram</a></li>
+      <li><a id="correo" href="mailto:contacto@example.com">Correo</a></li>
+      <li><a id="reserva" href="https://example.com/reserva" data-track="contact" data-lead-contact="true">Reserva</a></li>
+      <li><ObfuscatedLink id="mapa" href="https://maps.app.goo.gl/solea-demo" target="_blank">Mapa</ObfuscatedLink></li>
+      <li><a id="resena" href="https://g.page/solea-demo/review">Reseña</a></li>
+      <li><a id="perfil" href="https://g.page/solea-demo" data-track="none">Ficha de Google silenciada</a></li>
+      <li><a id="excluido" href="tel:+12025550115" data-lead-contact="false">Teléfono excluido</a></li>
+    </ul>
+  </section>
+  <section id="formularios">
+    <h2>Formularios</h2>
+    <Form id="contacto" />
+    <Form id="inscripcion-prueba" />
+  </section>
+  <section id="consentimiento">
+    <h2>Consentimiento de publicidad</h2>
+    <button id="aceptar" type="button">Aceptar</button>
+    <button id="rechazar" type="button">Rechazar publicidad</button>
+    <button id="revocar" type="button">Revocar publicidad</button>
+  </section>
+</Base>
+<script>
+  for (const id of ['aceptar', 'rechazar', 'revocar']) {
+    document.getElementById(id)?.addEventListener('click', () => {
+      document.dispatchEvent(new CustomEvent('sansolea:consent', { detail: { ads: id === 'aceptar' } }))
+    })
+  }
+</script>
