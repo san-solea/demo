@@ -17,9 +17,11 @@ export default defineConfig({
       MAIL_SEND: bindings.sendEmail(),
       MAIL_CLOUDFLARE: bindings.text('demo@seacomoseo.com'),
       FORMS_GRANT_KEY: bindings.secret(),
-      // Pedir a GitHub la publicación por fecha.
-      CMS_TOKEN_URL: bindings.text('https://acceso.seacomoseo.com/token'),
-      CMS_TOKEN_KEY: bindings.secret()
+      // Pedir a GitHub la publicación por fecha y guardar por quien entra en /admin/ sin GitHub.
+      CMS_TOKEN_URL: bindings.text('https://acceso.seacomoseo.workers.dev/token'),
+      CMS_TOKEN_KEY: bindings.secret(),
+      ACCESS_GOOGLE_CLIENT_ID: bindings.secret(),
+      ACCESS_GOOGLE_REDIRECT: bindings.text('https://acceso.seacomoseo.com/api/access/google/relay')
     },
     observability: { enabled: true }
   }

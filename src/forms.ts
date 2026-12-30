@@ -4,6 +4,8 @@ export default defineSite({
   site: 'sansolea-demo.seacomoseo.workers.dev',
   project: 'sansolea-demo',
   repo: 'san-solea/demo',
+  // Google o un código por correo para entrar en /admin/, además de GitHub.
+  access: true,
   publish: { notify: ['intiagente@gmail.com'], maintenance: ['intiagente@gmail.com'] },
   panel: { contact: 'info@seacomoseo.com' },
   forms: [
